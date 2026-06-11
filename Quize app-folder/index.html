@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartQuiz Pro | Interactive Learning Platform</title>
+
+    <meta
+        name="description"
+        content="Advanced quiz application with categories, difficulty levels, leaderboard, achievements, and progress tracking."
+    >
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+</head>
+<body>
+
+    <div class="theme-toggle">
+        <button id="theme-btn"> Theme</button>
+    </div>
+
+    <main class="app-container">
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard-screen" class="screen active">
+
+            <div class="hero-section">
+                <h1>SmartQuiz </h1>
+                <p>
+                    Interactive Learning Platform
+                </p>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <h3>Quizzes Taken</h3>
+                    <p id="stat-total-quizzes">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Average Accuracy</h3>
+                    <p id="stat-accuracy">0%</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Highest Score</h3>
+                    <p id="stat-high-score">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Achievements</h3>
+                    <p id="stat-achievements">0</p>
+                </div>
+
+            </div>
+
+            <div class="selection-container">
+
+                <div class="selection-card">
+
+                    <h2>Select Category</h2>
+
+                    <div class="category-grid">
+
+                        <button
+                            class="category-btn active-category"
+                            data-category="science">
+                             Science
+                        </button>
+
+                        <button
+                            class="category-btn"
+                            data-category="general">
+                             General Knowledge
+                        </button>
+
+                        <button
+                            class="category-btn"
+                            data-category="technology">
+                            IT/AI Technology
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="selection-card">
+
+                    <h2>Select Difficulty</h2>
+
+                    <div class="difficulty-grid">
+
+                        <button
+                            class="difficulty-btn active-difficulty"
+                            data-difficulty="easy">
+                            Easy
+                        </button>
+
+                        <button
+                            class="difficulty-btn"
+                            data-difficulty="medium">
+                            Medium
+                        </button>
+
+                        <button
+                            class="difficulty-btn"
+                            data-difficulty="hard">
+                            Hard
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <button
+                id="start-btn"
+                class="primary-btn">
+                Start Quiz
+            </button>
+
+        </section>
+
+        <!-- QUIZ SCREEN -->
+
+        <section id="quiz-screen" class="screen hidden">
+
+            <header class="quiz-header">
+
+                <div class="header-item">
+                    Question
+                    <span id="current-question">
+                        1
+                    </span>
+                    /
+                    <span id="total-questions">
+                        10
+                    </span>
+                </div>
+
+                <div class="header-item">
+                    Score:
+                    <span id="current-score">
+                        0
+                    </span>
+                </div>
+
+                <div
+                    class="header-item timer"
+                    id="timer-display">
+                    ⏳ 00:30
+                </div>
+
+            </header>
+
+            <div class="progress-container">
+                <div
+                    class="progress-bar"
+                    id="progress-bar">
+                </div>
+            </div>
+
+            <div class="quiz-content">
+
+                <h2
+                    id="question-text"
+                    class="question-text">
+                    Loading...
+                </h2>
+
+                <div
+                    id="options-container"
+                    class="options-grid">
+                </div>
+
+                <div
+                    id="explanation-container"
+                    class="explanation hidden">
+
+                    <strong>Explanation:</strong>
+
+                    <span
+                        id="explanation-text">
+                    </span>
+
+                </div>
+
+                <button
+                    id="next-btn"
+                    class="primary-btn hidden">
+                    Next Question
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- RESULT SCREEN -->
+
+        <section
+            id="result-screen"
+            class="screen hidden">
+
+            <h1>Quiz Complete 🎉</h1>
+
+            <div class="result-card">
+
+                <h2>
+                    Final Score:
+                    <span id="final-score">
+                        0
+                    </span>
+                </h2>
+
+                <h3 id="performance-text">
+                    Excellent
+                </h3>
+
+                <p>
+                    Correct Answers:
+                    <span id="final-correct">
+                        0
+                    </span>
+                    /
+                    <span id="final-total">
+                        0
+                    </span>
+                </p>
+
+            </div>
+
+            <div class="result-actions">
+
+                <button
+                    id="review-btn"
+                    class="secondary-btn">
+                    Review Answers
+                </button>
+
+                <button
+                    id="play-again-btn"
+                    class="primary-btn">
+                    Play Again
+                </button>
+
+                <button
+                    id="dashboard-btn"
+                    class="secondary-btn">
+                    Dashboard
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- REVIEW SCREEN -->
+
+        <section
+            id="review-screen"
+            class="screen hidden">
+
+            <h1>Answer Review</h1>
+
+            <div
+                id="review-container">
+            </div>
+
+            <button
+                id="review-back-btn"
+                class="primary-btn">
+                Back
+            </button>
+
+        </section>
+
+        <!-- LEADERBOARD -->
+
+        <section
+            id="leaderboard-screen"
+            class="screen hidden">
+
+            <h1>Leaderboard 🏆</h1>
+
+            <div
+                id="leaderboard-list"
+                class="leaderboard-list">
+            </div>
+
+            <button
+                id="leaderboard-back-btn"
+                class="primary-btn">
+                Back
+            </button>
+
+        </section>
+
+        <!-- ACHIEVEMENTS -->
+
+        <section
+            id="achievement-screen"
+            class="screen hidden">
+
+            <h1>Achievements 🏅</h1>
+
+            <div
+                id="achievement-list"
+                class="achievement-grid">
+            </div>
+
+            <button
+                id="achievement-back-btn"
+                class="primary-btn">
+                Back
+            </button>
+
+        </section>
+
+        <!-- FOOTER ACTIONS -->
+
+        <div class="dashboard-actions">
+
+            <button
+                id="leaderboard-btn"
+                class="secondary-btn">
+                Leaderboard
+            </button>
+
+            <button
+                id="achievements-btn"
+                class="secondary-btn">
+                Achievements
+            </button>
+
+            <button
+                id="reset-btn"
+                class="danger-btn">
+                Reset Stats
+            </button>
+
+        </div>
+
+    </main>
+
+    <!-- AUDIO -->
+
+    <audio
+        id="correct-sound"
+        preload="auto">
+    </audio>
+
+    <audio
+        id="wrong-sound"
+        preload="auto">
+    </audio>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
